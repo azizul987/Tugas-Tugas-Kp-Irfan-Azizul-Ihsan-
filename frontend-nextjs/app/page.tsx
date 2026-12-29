@@ -29,7 +29,7 @@ interface FrameConfig {
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 const PHOTO_W = 420;
-const PHOTO_H = 320;
+const PHOTO_H = 420;
 
 function drawRoundRect(
   ctx: CanvasRenderingContext2D,
@@ -259,23 +259,28 @@ export default function FrameItPage() {
 
     const video = videoRef.current;
     if (video) {
+      const vw = video.videoWidth || 640;
+      const vh = video.videoHeight || 480;
+      const side = Math.min(vw, vh);       // ambil sisi terkecil agar 1:1
+      const sx = (vw - side) / 2;          // mulai potong dari tengah kiri-kanan
+      const sy = (vh - side) / 2;          // mulai potong dari tengah atas-bawah
+
       const c = document.createElement('canvas');
-      c.width = video.videoWidth || 640;
-      c.height = video.videoHeight || 480;
+      c.width = side;
+      c.height = side;
       const ctx = c.getContext('2d');
       if (ctx) {
         ctx.save();
         ctx.scale(-1, 1);
-        ctx.drawImage(video, -c.width, 0, c.width, c.height);
+        ctx.drawImage(video, sx, sy, side, side, -side, 0, side, side);
         ctx.restore();
       }
       setFlash(true);
       setTimeout(() => setFlash(false), 120);
       setPhotos((prev) => [...prev, c.toDataURL('image/jpeg', 0.95)]);
     }
-
     setCapturing(false);
-  };
+  }
 
   const onGalleryChange = async (e: ChangeEvent<HTMLInputElement>) => {
     if (!layout || !e.target.files) return;
