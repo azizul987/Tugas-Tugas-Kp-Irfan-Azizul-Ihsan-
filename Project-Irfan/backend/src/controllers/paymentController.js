@@ -192,7 +192,122 @@ async function getMemberPayments(req, res) {
     }
 }
 
+async function getAllPayments(req, res) {
+    try {
+        const paymentsResult = await pool.query(`
+            SELECT
+                pay.id_payment,
+                u.name AS member_name,
+                u.email AS member_email,
+                p.name AS package_name,
+                pay.amount,
+                pay.payment_date,
+                pay.payment_method,
+                pay.payment_status,
+                pay.id_registration,
+                r.status AS registration_status
+            FROM payments pay
+            JOIN registrations r ON r.id_registration = pay.id_registration
+            JOIN users u ON u.id_user = r.id_user
+            JOIN packages p ON p.id_package = r.id_package
+            ORDER BY pay.payment_date DESC
+        `);
+
+        const monthlyResult = await pool.query(`
+            SELECT
+                TO_CHAR(DATE_TRUNC('month', payment_date), 'Mon YYYY') AS month_label,
+                DATE_TRUNC('month', payment_date) AS month_sort,
+                COALESCE(SUM(amount), 0)::numeric AS total
+            FROM payments
+            WHERE payment_status = 'Lunas' AND payment_date >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '11 months'
+            GROUP BY month_label, month_sort
+            ORDER BY month_sort ASC
+        `);
+
+            const methodResult = await pool.query(`
+                SELECT
+                    payment_method,
+                    COUNT(*)::int AS count,
+                    COALESCE(SUM(amount), 0)::numeric AS total
+                FROM payments
+                WHERE payment_status = 'Lunas'
+                GROUP BY payment_method
+                ORDER BY total DESC
+            `);
+
+            return res.json({
+                payments: paymentsResult.rows,
+                chartData: {
+                    monthlyRevenue:{
+                        label: monthlyResult.rows.map((row) => row.month_label),
+                        data: monthlyResult.rows.map((row) => Number(row.total)),
+                    },
+                    paymentMethod:{
+                        labels: methodResult.rows.map((row) => row.payment_method),
+                        data: methodResult.rows.map((row) => Number(row.total)),
+                        counts: methodResult.rows.map((row) => row.count),
+                    },
+                },
+            });
+    } catch (error) {
+        return res.status(500).json({message: "Terjadi kesalahan server", error: error.message});
+    }
+}
+
+async function confirmPayment(req, res) {
+    const client = await pool.connect();
+
+    try {
+        const {id} = req.params;
+        await client.query("BEGIN");
+
+        const payCheck = await client.query(
+            "SELECT * FROM payments WHERE id_payment = $1", [id]
+        );
+        if(payCheck.rows.length === 0){
+            await client.query("ROLLBACK");
+            return res.status(404).json({message: "Data pembayaran tidak ditemukan."});
+        }
+
+        const existingPayment = payCheck.rows[0];
+        if (existingPayment.payment_status === "Lunas"){
+            await client.query("ROLLBACK");
+            return res.status(400).json({message: "Pembayaran telah berstatus lunas."});
+        }
+
+        const updatedPay = await client.query(`
+            UPDATE payments
+            SET payment_status = 'Lunas'
+            WHERE id_payment = $1
+            RETURNING *
+            `, [id]
+        );
+
+        const updatedReg = await client.query(`
+            UPDATE registrations
+            SET status = 'Active'
+            WHERE id_registration = $1
+            RETURNING *
+            `, [existingPayment.id_registration]
+        );
+
+        await client.query("COMMIT");
+
+        return res.json({message: "Pembayaran berhasil dikonfirmasi dan membership diaktifkan.",
+            payment: updatedPay.rows[0],
+            registration: updatedReg.rows[0],
+        });
+
+    } catch (error) {
+        await client.query("ROLLBACK");
+        return res.status(500).json({message: "Terjadi kesalahan server", error: error.message});
+    } finally{
+        client.release();
+    }
+}
 module.exports = {
     checkout,
     getMemberPayments,
+    getAllPayments,
+    confirmPayment,
 };
