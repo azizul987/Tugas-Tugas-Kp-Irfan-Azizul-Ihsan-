@@ -1,0 +1,106 @@
+[
+  {
+    "key": "white-3",
+    "layout": 3,
+    "label": "Frame",
+    "type": "solid",
+    "bg": "#ffffff",
+    "photoBorderRadius": 14,
+    "padding": 18,
+    "gap": 10
+  },
+  {
+    "key": "black-3",
+    "layout": 3,
+    "label": "Black",
+    "type": "solid",
+    "bg": "#111111",
+    "photoBorderRadius": 14,
+    "padding": 18,
+    "gap": 10
+  },
+  {
+    "key": "vintage-mail-3",
+    "layout": 3,
+    "label": "Vintage Mail",
+    "type": "image",
+    "src": "/uploads/frames/vintage-mail-3.png",
+    "photoBorderRadius": 10,
+    "photoAreas": [
+      { "x": 0.15, "y": 0.07, "w": 0.70, "h": 0.19 },
+      { "x": 0.15, "y": 0.39, "w": 0.70, "h": 0.19 },
+      { "x": 0.15, "y": 0.71, "w": 0.70, "h": 0.19 }
+    ]
+  },
+  {
+    "key": "blue-wish-3",
+    "layout": 3,
+    "label": "Blue & White Wish",
+    "type": "image",
+    "src": "/uploads/frames/blue-wish-3.png",
+    "photoBorderRadius": 6,
+    "photoAreas": [
+      { "x": 0.15, "y": 0.07, "w": 0.69, "h": 0.18 },
+      { "x": 0.15, "y": 0.39, "w": 0.69, "h": 0.18 },
+      { "x": 0.15, "y": 0.71, "w": 0.69, "h": 0.18 }
+    ]
+  },
+  {
+    "key": "nct-wish-3",
+    "layout": 3,
+    "label": "NCT Wish",
+    "type": "image",
+    "src": "/uploads/frames/nct-wish-3.png",
+    "photoBorderRadius": 100,
+    "squareByWidth": true,
+    "photoAreas": [
+      { "x": 0.25, "y": 0.05, "w": 0.50, "h": 0.50 },
+      { "x": 0.25, "y": 0.355, "w": 0.50, "h": 0.50 },
+      { "x": 0.25, "y": 0.655, "w": 0.50, "h": 0.50 }
+    ]
+  },
+  {
+    "key": "white-2",
+    "layout": 2,
+    "label": "Frame",
+    "type": "solid",
+    "bg": "#ffffff",
+    "photoBorderRadius": 14,
+    "padding": 18,
+    "gap": 10
+  },
+  {
+    "key": "black-2",
+    "layout": 2,
+    "label": "Black",
+    "type": "solid",
+    "bg": "#111111",
+    "photoBorderRadius": 14,
+    "padding": 18,
+    "gap": 10
+  },
+  {
+    "key": "vintage-2",
+    "layout": 2,
+    "label": "Vintage Book",
+    "type": "image",
+    "src": "/uploads/frames/vintage-2.png",
+    "photoBorderRadius": 8,
+    "photoAreas": [
+      { "x": 0.26, "y": 0.17, "w": 0.56, "h": 0.20 },
+      { "x": 0.26, "y": 0.57, "w": 0.56, "h": 0.20 }
+    ]
+  },
+  {
+    "key": "collage-2",
+    "layout": 2,
+    "label": "Collage",
+    "type": "image",
+    "src": "/uploads/frames/collage-2.png",
+    "photoBorderRadius": 8,
+    "photoAreas": [
+      { "x": 0.26, "y": 0.22, "w": 0.48, "h": 0.18 },
+      { "x": 0.26, "y": 0.57, "w": 0.48, "h": 0.18 }
+    ]
+  }
+]
