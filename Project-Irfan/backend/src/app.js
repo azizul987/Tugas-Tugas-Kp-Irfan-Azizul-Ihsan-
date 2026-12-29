@@ -16,6 +16,9 @@ app.use("/api/auth", authRoutes);
 const packageRoutes = require("./routes/packageRoutes");
 app.use("/api", packageRoutes);
 
+const memberRoutes = require("./routes/memberRoutes");
+app.use("/api", memberRoutes);
+
 app.get("/", (req, res)=>{
     res.send({message: "Gymku is running"});
 });
