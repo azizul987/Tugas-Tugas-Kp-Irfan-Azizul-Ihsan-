@@ -36,6 +36,7 @@ async function getAllMember(req, res) {
     }
 }
 
+
 async function createMember(req, res) {
     try {
         const {name, email, gender, password, password_confirmation} = req.body;
