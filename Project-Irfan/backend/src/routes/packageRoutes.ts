@@ -1,13 +1,14 @@
-const express = require("express");
-const router = express.Router();
-const {
+﻿import express from "express";
+import {
     getActivePackages,
     getAllPackages,
     createPackage,
     updatePackage,
     deletePackage,
-} = require("../controllers/packageController");
-const {authenticateToken, requireRole} = require("../middlewares/authMiddleware")
+} from "../controllers/packageController";
+import { authenticateToken, requireRole } from "../middlewares/authMiddleware";
+
+const router = express.Router();
 
 router.get("/packages", getActivePackages);
 
@@ -16,4 +17,4 @@ router.post("/admin/packages", authenticateToken, requireRole("Admin"), createPa
 router.put("/admin/packages/:id", authenticateToken, requireRole("Admin"), updatePackage);
 router.delete("/admin/packages/:id", authenticateToken, requireRole("Admin"), deletePackage);
 
-module.exports = router;
+export default router;

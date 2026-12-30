@@ -1,8 +1,15 @@
-const express = require("express");
-const cors = require("cors");
-require("dotenv").config();
+﻿import express, { Request, Response } from "express";
+import cors from "cors";
+import dotenv from "dotenv";
 
-const pool = require("./config/db");
+import pool from "./config/db";
+import authRoutes from "./routes/authRoutes";
+import packageRoutes from "./routes/packageRoutes";
+import memberRoutes from "./routes/memberRoutes";
+import paymentRoutes from "./routes/paymentRoutes";
+import dashboardRoutes from "./routes/dashboardRoutes";
+
+dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -10,26 +17,17 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-const authRoutes = require("./routes/authRoutes");
 app.use("/api/auth", authRoutes);
-
-const packageRoutes = require("./routes/packageRoutes");
 app.use("/api", packageRoutes);
-
-const memberRoutes = require("./routes/memberRoutes");
 app.use("/api", memberRoutes);
-
-const paymentRoutes = require("./routes/paymentRoutes");
 app.use("/api", paymentRoutes);
-
-const dashboardRoutes = require("./routes/dashboardRoutes");
 app.use("/api", dashboardRoutes);
 
-app.get("/", (req, res)=>{
-    res.send({message: "Gymku is running"});
+app.get("/", (req: Request, res: Response) => {
+    res.send({ message: "Gymku is running" });
 });
 
-app.get("/api/health", async (req, res)=>{
+app.get("/api/health", async (req: Request, res: Response) => {
     try {
         const result = await pool.query("SELECT NOW() AS server_time");
         res.json({
@@ -37,14 +35,15 @@ app.get("/api/health", async (req, res)=>{
             database: "connected",
             server_time: result.rows[0].server_time,
         });
-    } catch (error) {
+    } catch (error: any) {
         res.status(500).json({
             status: "error",
             database: "disconnected",
             error: error.message,
         });
     }
-})
-app.listen(port, ()=>{
+});
+
+app.listen(port, () => {
     console.log(`Server running on http://localhost:${port}`);
-})
+});
