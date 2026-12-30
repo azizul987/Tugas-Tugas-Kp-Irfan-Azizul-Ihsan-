@@ -100,6 +100,80 @@ async function getAdminDashboard(req, res) {
     }
 }
 
+async function getMemberDashboard(req, res) {
+    try {
+        const idUser = req.user.id_user;
+
+        const activeResult = await pool.query(`
+            SELECT
+                r.id_registration,
+                r.start_date,
+                r.expiry_date,
+                r.status,
+                GREATEST((r.expiry_date - CURRENT_DATE)::int, 0) AS days_remaining,
+                p.id_package,
+                p.name AS package_name,
+                p.price,
+                p.day_duration
+            FROM registrations r
+            JOIN packages p ON p.id_package = r.id_package
+            WHERE r.id_user = $1 AND r.status = 'Active'
+            ORDER BY r.registration_date DESC
+            LIMIT 1
+            `, [idUser]);
+
+        const activeMembership = activeResult.rows.length > 0 ? activeResult.rows[0] : null;
+        const daysRemaining = activeMembership ? activeMembership.days_remaining : 0;
+
+        const pendingResult = await pool.query(`
+            SELECT
+                r.id_registration,
+                r.registration_date,
+                r.status,
+                p.name AS package_name,
+                pay.id_payment,
+                pay.amount,
+                pay.payment_method,
+                pay.payment_status
+            FROM registrations r
+            JOIN packages p ON p.id_package = r.id_package
+            JOIN payments pay ON pay.id_registration = r.id_registration
+            WHERE r.id_user = $1 AND r.status = 'Pending'
+            ORDER BY r.registration_date DESC
+            LIMIT 1
+            `, [idUser]);
+
+        const pendingMembership = pendingResult.rows.length > 0 ? pendingResult.rows[0] : null;
+
+        const recentPaymentsResult = await pool.query(`
+            SELECT 
+                pay.id_payment,
+                pay.payment_date,
+                pay.payment_method,
+                pay.payment_status,
+                pay.amount,
+                p.name AS package_name,
+                r.expiry_date
+            FROM payments pay
+            JOIN registrations r ON r.id_registration = pay.id_registration
+            JOIN packages p ON p.id_package = r.id_package
+            WHERE r.id_user = $1
+            ORDER BY pay.payment_date DESC
+            LIMIT 5
+            `, [idUser]);
+
+        return res.json({
+            activeMembership,
+            pendingMembership,
+            daysRemaining,
+            recentPayment: recentPaymentsResult.rows,
+        });
+    } catch (error) {
+        return res.status(500).json({message: "Terjadi kesalahan server", error: error.message});
+    }
+}
+
 module.exports = {
     getAdminDashboard,
+    getMemberDashboard,
 }
