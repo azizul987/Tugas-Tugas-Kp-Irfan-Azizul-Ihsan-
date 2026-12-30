@@ -22,6 +22,9 @@ app.use("/api", memberRoutes);
 const paymentRoutes = require("./routes/paymentRoutes");
 app.use("/api", paymentRoutes);
 
+const dashboardRoutes = require("./routes/dashboardRoutes");
+app.use("/api", dashboardRoutes);
+
 app.get("/", (req, res)=>{
     res.send({message: "Gymku is running"});
 });
