@@ -1,0 +1,110 @@
+<header class="sticky-top">
+    <nav class="navbar navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <a routerLink="/" class="navbar-brand fw-bold text-danger fs-4">
+                <i class="bi bi-trophy-fill me-1"></i><span>Gymku</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-outline-danger rounded-pill px-3 d-none d-md-inline-block" routerLink="/login">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                </a>
+                <a class="btn btn-danger rounded-pill px-3" routerLink="/register">
+                    <i class="bi bi-person-plus-fill me-1"></i> Daftar
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="flex-grow-1">
+    <section class="hero-banner py-5">
+        <div class="container py-4">
+            <div class="row align-items-center g-4">
+                <div class="col-md-7 order-2 order-md-1">
+                    <h1 class="fw-bold text-white">Selamat Datang di <span class="text-danger">Gymku</span></h1>
+                    <p class="fs-6 text-white mt-3">Wujudkan Target Kebugaranmu di Gymku. Fasilitas berstandar internasional, buka 24 jam setiap hari di pusat kota Palembang.</p>
+
+                    <div class="d-flex mt-4 justify-content-center justify-content-md-start">
+                        <a routerLink="/register" class="btn btn-danger rounded-pill px-4">Mulai Membership</a>
+                    </div>
+                </div>
+
+                <div class="col-md-5 order-1 order-md-2 d-flex justify-content-md-end justify-content-center">
+                    <div class="p-4 text-center rounded-4 badge-card">
+                        <i class="bi bi-trophy-fill text-danger display-2 mb-2 d-block"></i>
+                        <h4 class="text-white fs-4 fw-bold mb-1">Palembang<span class="text-danger">#1</span></h4>
+                        <p class="text-white-50 mb-0">Premium Gym Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-dark mb-0">Kenapa Memilih <span class="text-danger">Gymku</span>?</h2>
+                <p>Fasilitas lengkap untuk hasil latihan maksimal</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4" *ngFor="let item of features; trackBy: trackByFeatureId">
+                    <div class="card h-100 shadow-sm border-2 py-3 border-danger bg-light feature-card">
+                        <div class="card-body text-center">
+                            <i class="fs-1 mb-3 d-block" [ngClass]="item.iconClass"></i>
+                            <h5 class="fs-5 fw-bold text-dark">{{ item.title }}</h5>
+                            <p class="text-muted mb-0">{{ item.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-5">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-md-5">
+                    <div class="card h-100 border-0 p-4 bg-white">
+                        <h3 class="fs-6 fw-bold text-dark mb-3">Kunjungi <span class="text-danger">Gymku</span></h3>
+                        <ul class="list-unstyled d-flex flex-column gap-3 mb-4 text-muted">
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
+                                <span>Jl. Mayor Fuad No.32, Ilir Timur II</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-clock-fill text-danger fs-5"></i>
+                                <span>Setiap Hari, Buka 24 jam</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-telephone-fill text-danger fs-5"></i>
+                                <span>0896-6806-9185</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-envelope-fill text-danger fs-5"></i>
+                                <span>Gymku@gmail.com</span>
+                            </li>
+                        </ul>
+                        <p class="text-dark mt-2">Masih bingung atau ada kendala?</p>
+                        <a href="https://wa.me/6289668069185?text=Halo%20Admin%20Gymku" target="_blank" rel="noopener noreferrer" class="btn btn-danger rounded-pill align-self-start">Hubungi Sekarang</a>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                        <iframe
+                            class="w-100 h-100 map-frame"
+                            src="https://www.google.com/maps?q=Universitas+Sriwijaya+Indralaya&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-black border-top py-3 text-center text-light small">
+    &copy; 2026 Gymku. All rights reserved.
+</footer>
