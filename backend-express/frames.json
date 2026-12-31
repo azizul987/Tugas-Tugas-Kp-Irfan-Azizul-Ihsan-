@@ -46,7 +46,7 @@
     ]
   },
   {
-    "key": "frame-3-3",
+    "key": "nct-wish-3",
     "layout": 3,
     "label": "NCT Wish",
     "type": "image",
@@ -101,6 +101,45 @@
     "photoAreas": [
       { "x": 0.26, "y": 0.22, "w": 0.48, "h": 0.18 },
       { "x": 0.26, "y": 0.57, "w": 0.48, "h": 0.18 }
+    ]
+  },
+  {
+    "key": "frame-1-3",
+    "layout": 3,
+    "label": "Tie the Knot (Pink)",
+    "type": "image",
+    "src": "/uploads/frames/frame1_frameit.jpeg",
+    "photoBorderRadius": 0,
+    "photoAreas": [
+      { "x": 0.0781, "y": 0.0308, "w": 0.8333, "h": 0.2667 },
+      { "x": 0.0781, "y": 0.3075, "w": 0.8333, "h": 0.2667 },
+      { "x": 0.0781, "y": 0.5842, "w": 0.8333, "h": 0.2658 }
+    ]
+  },
+  {
+    "key": "frame-2-3",
+    "layout": 3,
+    "label": "We Just Got Married (Cream)",
+    "type": "image",
+    "src": "/uploads/frames/frame2_frameit.jpeg",
+    "photoBorderRadius": 0,
+    "photoAreas": [
+      { "x": 0.0918, "y": 0.0283, "w": 0.8189, "h": 0.21 },
+      { "x": 0.0918, "y": 0.2525, "w": 0.8189, "h": 0.21 },
+      { "x": 0.0918, "y": 0.4783, "w": 0.8189, "h": 0.21 }
+    ]
+  },
+  {
+    "key": "frame-3-3",
+    "layout": 3,
+    "label": "Wedding Olive",
+    "type": "image",
+    "src": "/uploads/frames/frame3_frameit.jpeg",
+    "photoBorderRadius": 0,
+    "photoAreas": [
+      { "x": 0.0874, "y": 0.03, "w": 0.8278, "h": 0.2117 },
+      { "x": 0.0874, "y": 0.255, "w": 0.8278, "h": 0.2117 },
+      { "x": 0.0874, "y": 0.4808, "w": 0.8278, "h": 0.2108 }
     ]
   }
 ]
